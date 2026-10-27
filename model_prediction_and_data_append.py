@@ -67,23 +67,12 @@ def predict(df):
 # 예측 완료된 데이터 행 적재 후 중복 제거 
 def append(df):
     df = df.copy()
-    df['tm'] = df['tm'].dt.strftime('%Y-%m-%d %H:%M')
+    other = [c for c in df.columns if c not in ['tm', 'season']]
+    df[other] = df[other].apply(pd.to_numeric, errors='coerce')
     bq = bigquery.Client(project=cfg['project_path']) 
-    schema = bq.get_table(cfg['df_path']).schema           
-    
-    for f in schema:
-            if f.name not in df.columns:
-                df[f.name] = np.nan                            
-            if f.field_type in ('FLOAT', 'FLOAT64'):
-                df[f.name] = pd.to_numeric(df[f.name], errors='coerce').astype('float64')  
-            elif f.field_type in ('INTEGER', 'INT64'):
-                df[f.name] = pd.to_numeric(df[f.name], errors='coerce').astype('Int64')
-    df = df[[f.name for f in schema]]   
 
     job_config = bigquery.LoadJobConfig(write_disposition="WRITE_APPEND")
     bq.load_table_from_dataframe(df, cfg['df_path'], job_config=job_config).result() 
-
-    
 
     query = f"""
     create or replace table `{cfg['df_path']}` as 
