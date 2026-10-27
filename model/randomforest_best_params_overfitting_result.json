@@ -1,0 +1,13 @@
+{
+  "best_params": {
+    "n_estimators": 319,
+    "max_depth": 12,
+    "min_samples_leaf": 42,
+    "max_features": 0.7076475062792168
+  },
+  "overfitting": {
+    "train_f1_mean": 0.4275096298171691,
+    "val_f1_mean": 0.1924942981546755,
+    "gap": 0.2350153316624936
+  }
+}

@@ -1,0 +1,11 @@
+pandas
+numpy
+requests
+scipy
+scikit-learn==1.9.0
+joblib
+google-cloud-bigquery
+google-cloud-storage
+db-dtypes
+pyarrow
+tzdata
