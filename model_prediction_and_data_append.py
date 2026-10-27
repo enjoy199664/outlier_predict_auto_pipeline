@@ -66,6 +66,8 @@ def predict(df):
 
 # 예측 완료된 데이터 행 적재 후 중복 제거 
 def append(df):
+    df = df.copy()
+    df['tm'] = df['tm'].dt.strftime('%Y-%m-%d %H:%M')
     bq = bigquery.Client(project=cfg['project_path']) 
     job_config = bigquery.LoadJobConfig(write_disposition="WRITE_APPEND")
     bq.load_table_from_dataframe(df, cfg['df_path'], job_config=job_config).result() 
