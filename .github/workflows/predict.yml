@@ -2,7 +2,7 @@ name: predict-and-append
 
 on:
   schedule:
-    - cron: '00 1 * * *'      # 매일 UTC 01:17 = 한국 10:17
+    - cron: '17 2 * * *'      # 매일 UTC 01:17 = 한국 10:17
   workflow_dispatch:           
 
 jobs:
