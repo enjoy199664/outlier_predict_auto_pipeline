@@ -1,4 +1,4 @@
-name: predict-and-append
+name: check_on_data_shift
 
 on:
   workflow_dispatch:           
