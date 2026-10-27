@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-name: check_on_data_shift
-=======
 name: check-on-data-shift
->>>>>>> aede023a084201110d7a73ec44e91a2378f18651
 
 on:
   workflow_dispatch:           
