@@ -1,0 +1,37 @@
+name: predict-and-append
+
+on:
+  schedule:
+    - cron: '00 1 * * *'      # 매일 UTC 01:17 = 한국 10:17
+  workflow_dispatch:           
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install -r requirements.txt
+
+      - uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: config.json 만들기
+        run: |
+          cat > config.json <<EOF
+          {
+            "serviceKey": "${{ secrets.SERVICE_KEY }}",
+            "url": "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList",
+            "model_path": "model/rf_pipeline.joblib",
+            "project_path": "portfolio-505404",
+            "df_path": "portfolio-505404.outlier.ta_df",
+            "storage_bucket_name": "auto_pipeline_portfolio"
+          }
+          EOF
+
+      - run: python model_prediction_and_data_append.py
